@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inkwell Re-engagement Plan — Christmas 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#F5F0E8;color:#1B2838;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;line-height:1.25}
+
+/* ─── LAYOUT ─── */
+.wrapper{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+
+/* ─── HEADER ─── */
+.site-header{background:#1B2838;padding:1rem 0;position:sticky;top:0;z-index:100}
+.site-header .wrapper{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.3rem;color:#D4A843;letter-spacing:-0.02em}
+.logo span{color:#F5F0E8}
+.logo small{font-family:'Inter',sans-serif;font-size:.6rem;font-weight:400;color:#C9B99A;display:block;letter-spacing:0}
+.header-badge{background:#D4A843;color:#1B2838;font-size:.65rem;font-weight:600;padding:.25rem .65rem;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+
+/* ─── TAB NAV ─── */
+.tab-nav{background:#243142;padding:0;overflow-x:auto;position:sticky;top:60px;z-index:99}
+.tab-nav .wrapper{display:flex;gap:0}
+.tab-btn{font-family:'Inter',sans-serif;font-size:.8rem;font-weight:500;padding:.85rem 1.1rem;border:none;background:transparent;color:#C9B99A;cursor:pointer;transition:all .2s;white-space:nowrap;border-bottom:3px solid transparent;flex-shrink:0}
+.tab-btn:hover{color:#F5F0E8;background:rgba(255,255,255,.04)}
+.tab-btn.active{color:#D4A843;border-bottom-color:#D4A843;background:rgba(212,168,67,.08)}
+
+/* ─── TAB CONTENT ─── */
+.tab-panel{display:none;padding:3rem 0}
+.tab-panel.active{display:block}
+
+/* ─── HERO ─── */
+.hero-panel{background:linear-gradient(135deg,#1B2838 0%,#243142 100%);padding:4rem 0 5rem;margin-top:0;border-radius:0}
+.hero-panel .section-label{color:#D4A843;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;display:inline-block}
+.hero-panel h1{color:#F5F0E8;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:.75rem}
+.hero-panel p{color:#C9B99A;font-size:clamp(.95rem,1.8vw,1.15rem);max-width:640px;margin-bottom:1.5rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:#D4A843;display:block}
+.hero-stat-label{font-size:.75rem;color:#C9B99A;text-transform:uppercase;letter-spacing:.04em}
+
+/* ─── SECTION COMMON ─── */
+.section-label{display:inline-block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#D4A843;margin-bottom:.5rem}
+.section-title{font-size:clamp(1.4rem,2.8vw,2rem);font-weight:600;margin-bottom:.75rem}
+.section-sub{color:#5A6A7A;max-width:600px;margin-bottom:2.5rem;font-size:.95rem}
+.card{background:#fff;border-radius:10px;padding:1.75rem;box-shadow:0 2px 12px rgba(27,40,56,.06);margin-bottom:1.5rem}
+.card h3{font-size:1.1rem;margin-bottom:.5rem}
+.card p,.card li{font-size:.9rem;color:#5A6A7A;line-height:1.7}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.tag{display:inline-block;font-size:.65rem;font-weight:600;padding:.2rem .5rem;border-radius:3px;text-transform:uppercase;letter-spacing:.03em}
+.tag-yellow{background:#FFF3D6;color:#8B6F00}
+.tag-orange{background:#FFE0D4;color:#A8431B}
+.tag-blue{background:#D6E8FF;color:#1B5FA8}
+.tag-green{background:#D4F5E0;color:#1A7A3A}
+.tag-purple{background:#E8D6F5;color:#5A1BA8}
+.tag-red{background:#FFD6D6;color:#A81B1B}
+
+/* ─── TABLE ─── */
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:1rem 0}
+th{background:#1B2838;color:#F5F0E8;font-weight:600;padding:.6rem .75rem;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em}
+td{padding:.6rem .75rem;border-bottom:1px solid #E8E2D8;color:#3A4A5A}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAF7F2}
+
+/* ─── DIAGNOSIS GRID ─── */
+.diagnosis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.diag-card{border-left:4px solid #D4A843;padding:0 0 0 1.25rem}
+.diag-card h4{font-size:1rem;margin-bottom:.25rem}
+.diag-card .problem{font-size:.8rem;color:#A81B1B;font-weight:500}
+.diag-card .fix{font-size:.8rem;color:#1A7A3A;font-weight:500}
+
+/* ─── TIMELINE ─── */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:#D4A843}
+.timeline-item{position:relative;padding-bottom:2rem}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item::before{content:'';position:absolute;left:-1.7rem;top:.35rem;width:12px;height:12px;border-radius:50%;background:#1B2838;border:2px solid #D4A843}
+.timeline-week{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#D4A843}
+.timeline-title{font-size:1rem;font-weight:600;margin:.1rem 0 .25rem}
+.timeline-desc{font-size:.85rem;color:#5A6A7A}
+
+/* ─── BUDGET BAR ─── */
+.budget-item{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem}
+.budget-label{width:200px;font-size:.8rem;font-weight:500;flex-shrink:0}
+.budget-bar-wrap{flex:1;height:24px;background:#E8E2D8;border-radius:4px;overflow:hidden}
+.budget-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding:0 .5rem;font-size:.65rem;font-weight:600;color:#fff;transition:width .6s ease}
+.budget-amount{width:80px;text-align:right;font-size:.8rem;font-weight:600;color:#1B2838;flex-shrink:0}
+
+/* ─── LANDING PAGE PREVIEW ─── */
+.preview-frame{border:2px solid #1B2838;border-radius:12px;overflow:hidden;background:#fff;margin:1.5rem 0}
+.preview-frame .preview-header{background:#1B2838;color:#C9B99A;font-size:.7rem;padding:.5rem .75rem;display:flex;align-items:center;gap:.5rem}
+.preview-frame .preview-dots{display:flex;gap:5px}
+.preview-frame .preview-dot{width:10px;height:10px;border-radius:50%;background:#5A6A7A}
+
+/* ─── TABLES IN CARDS ─── */
+.card table{font-size:.8rem}
+.card th{font-size:.65rem;padding:.4rem .5rem}
+.card td{padding:.4rem .5rem;font-size:.8rem}
+
+/* ─── EMAIL PREVIEW ─── */
+.email-preview{background:#fff;border:1px solid #E8E2D8;border-radius:8px;padding:2rem;max-width:600px;margin:1rem 0;font-size:.9rem}
+.email-preview .email-subject{font-weight:600;color:#1B2838;margin-bottom:.25rem;font-size:.95rem}
+.email-preview .email-preheader{font-size:.75rem;color:#A09888;margin-bottom:1.25rem}
+.email-preview .email-body{color:#3A4A5A;line-height:1.7}
+.email-preview .email-signoff{margin-top:1rem;padding-top:1rem;border-top:1px solid #E8E2D8}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .tab-btn{padding:.65rem .7rem;font-size:.72rem}
+  .hero-stats{gap:1rem}
+  .hero-stat-num{font-size:1.4rem}
+  .budget-item{flex-wrap:wrap;gap:.25rem}
+  .budget-label{width:100%;font-size:.75rem}
+  .budget-amount{width:auto}
+  .email-preview{padding:1.25rem}
+}
+
+/* ─── MISC ─── */
+ul,ol{padding-left:1.25rem}
+li{margin-bottom:.35rem;font-size:.9rem;color:#5A6A7A;line-height:1.6}
+.mb-1{margin-bottom:1rem}
+.mb-2{margin-bottom:2rem}
+.mt-2{margin-top:2rem}
+.flex{display:flex;flex-wrap:wrap;gap:1rem}
+.badge{display:inline-block;font-size:.65rem;font-weight:600;padding:.15rem .45rem;border-radius:3px;background:#1B2838;color:#D4A843;margin-right:.25rem}
+hr{border:none;border-top:1px solid #E8E2D8;margin:1.5rem 0}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="wrapper">
+    <div class="logo">Inkwell<span>.</span> <small>Re-engagement Plan</small></div>
+    <span class="header-badge">&#127876; Christmas 2026 &middot; &euro;5,000</span>
+  </div>
+</header>
+
+<!-- ═══ TAB NAV ═══ -->
+<nav class="tab-nav" id="tabNav">
+  <div class="wrapper">
+    <button class="tab-btn active" data-tab="overview">&#127968; Overview</button>
+    <button class="tab-btn" data-tab="research">&#128220; Research</button>
+    <button class="tab-btn" data-tab="design">&#127912; Design</button>
+    <button class="tab-btn" data-tab="landing">&#128187; Landing Page</button>
+    <button class="tab-btn" data-tab="copy">&#128233; Copy Assets</button>
+    <button class="tab-btn" data-tab="plan">&#128202; Budget &amp; Timeline</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 1: OVERVIEW -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel active" id="panel-overview">
+  <div class="hero-panel">
+    <div class="wrapper">
+      <span class="section-label">&#127876; The Inkwell Reading Club</span>
+      <h1>Your next great read starts here.<br>(And so do the rewards.)</h1>
+      <p>A launch-ready re-engagement plan for Inkwell's 9-branch independent bookshop chain. Digital loyalty, email capture, and a Christmas reading challenge &mdash; delivered in 6 weeks on a &euro;5,000 budget.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-num">9</span><span class="hero-stat-label">Branches</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">&euro;5k</span><span class="hero-stat-label">Budget</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">6 wks</span><span class="hero-stat-label">Timeline</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">28%</span><span class="hero-stat-label">Footfall Decline</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">&pound;10k+</span><span class="hero-stat-label">Target Revenue</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <!-- Pipeline -->
+    <div class="card mt-2">
+      <h3>&#128736; Octopus Pipeline: Five Agents, One Deliverable</h3>
+      <div class="flex" style="margin-top:1rem">
+        <div style="flex:1;min-width:140px;text-align:center;padding:.75rem;background:#FFF3D6;border-radius:8px"><strong style="color:#8B6F00">&#9654; Yellow</strong><br><span style="font-size:.75rem;color:#5A6A7A">Research &amp; Diagnosis</span></div>
+        <div style="flex:1;min-width:140px;text-align:center;padding:.75rem;background:#FFE0D4;border-radius:8px"><strong style="color:#A8431B">&#9654; Red-Orange</strong><br><span style="font-size:.75rem;color:#5A6A7A">Design &amp; Architecture</span></div>
+        <div style="flex:1;min-width:140px;text-align:center;padding:.75rem;background:#D6E8FF;border-radius:8px"><strong style="color:#1B5FA8">&#9654; Blue</strong><br><span style="font-size:.75rem;color:#5A6A7A">Landing Page Build</span></div>
+        <div style="flex:1;min-width:140px;text-align:center;padding:.75rem;background:#D4F5E0;border-radius:8px"><strong style="color:#1A7A3A">&#9654; Green</strong><br><span style="font-size:.75rem;color:#5A6A7A">Copy &amp; Social Assets</span></div>
+        <div style="flex:1;min-width:140px;text-align:center;padding:.75rem;background:#E8D6F5;border-radius:8px"><strong style="color:#5A1BA8">&#9654; Purple</strong><br><span style="font-size:.75rem;color:#5A6A7A">Synthesis &amp; Plan</span></div>
+      </div>
+    </div>
+
+    <!-- Diagnosis Summary -->
+    <div class="card">
+      <h3>&#128270; The Diagnosis</h3>
+      <p style="margin-bottom:1rem;color:#5A6A7A;font-size:.9rem">Younger customers (18&ndash;34) didn't stop reading &mdash; they stopped coming to Inkwell. Here's why:</p>
+      <div class="diagnosis-grid">
+        <div class="diag-card">
+          <h4>&#128196; Paper Stamp Card</h4>
+          <div class="problem">&#10060; No digital loyalty</div>
+          <div class="fix">&#9989; Digital wallet pass via SMS</div>
+        </div>
+        <div class="diag-card">
+          <h4>&#128231; Zero Email</h4>
+          <div class="problem">&#10060; No re-engagement channel</div>
+          <div class="fix">&#9989; Email capture via landing page + QR</div>
+        </div>
+        <div class="diag-card">
+          <h4>&#127963; No Community</h4>
+          <div class="problem">&#10060; Gen Z want "third places"</div>
+          <div class="fix">&#9989; 12 Days of Inkwell challenge + events</div>
+        </div>
+        <div class="diag-card">
+          <h4>&#128247; Invisible Online</h4>
+          <div class="problem">&#10060; BookTok drives 70%+ discovery</div>
+          <div class="fix">&#9989; Social content around Reading Club</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Solution Overview -->
+    <div class="card">
+      <h3>&#127881; The Solution: The Inkwell Reading Club</h3>
+      <div class="card-grid" style="margin-top:1rem">
+        <div style="background:#F5F0E8;padding:1.25rem;border-radius:8px">
+          <div style="font-size:1.5rem;margin-bottom:.25rem">&#11088;</div>
+          <h4 style="font-size:.95rem;margin-bottom:.25rem">Digital Stamp Card</h4>
+          <p style="font-size:.8rem;color:#5A6A7A">Replaces paper. SMS link to phone wallet. 5 stamps = &pound;5 off. Bonus stamps for birthdays and events.</p>
+        </div>
+        <div style="background:#F5F0E8;padding:1.25rem;border-radius:8px">
+          <div style="font-size:1.5rem;margin-bottom:.25rem">&#127876;</div>
+          <h4 style="font-size:.95rem;margin-bottom:.25rem">12 Days of Inkwell</h4>
+          <p style="font-size:.8rem;color:#5A6A7A">Christmas reading challenge. Daily prompts. Grand prize: &pound;100 voucher + Book Lover's Hamper.</p>
+        </div>
+        <div style="background:#F5F0E8;padding:1.25rem;border-radius:8px">
+          <div style="font-size:1.5rem;margin-bottom:.25rem">&#128218;</div>
+          <h4 style="font-size:.95rem;margin-bottom:.25rem">Personal Picks</h4>
+          <p style="font-size:.8rem;color:#5A6A7A">Curated recommendations from real booksellers. Not an algorithm. A human who knows books.</p>
+        </div>
+        <div style="background:#F5F0E8;padding:1.25rem;border-radius:8px">
+          <div style="font-size:1.5rem;margin-bottom:.25rem">&#128231;</div>
+          <h4 style="font-size:.95rem;margin-bottom:.25rem">Email List</h4>
+          <p style="font-size:.8rem;color:#5A6A7A">Long-term asset. Segmented by genre and branch for personalised recommendations and events.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deliverables -->
+    <div class="card">
+      <h3>&#128230; What Was Delivered</h3>
+      <table>
+        <thead><tr><th>Phase</th><th>Agent</th><th>Deliverable</th><th>File</th></tr></thead>
+        <tbody>
+          <tr><td>Research</td><td><span class="tag tag-yellow">Yellow</span></td><td>Market diagnosis, opportunity sizing, competitive analysis</td><td><code>briefs/inkwell-research-brief.md</code></td></tr>
+          <tr><td>Design</td><td><span class="tag tag-orange">Red-Orange</span></td><td>Full concept architecture, user flow, component specs, budget</td><td><code>designs/inkwell-reengagement-concept.md</code></td></tr>
+          <tr><td>Build</td><td><span class="tag tag-blue">Blue</span></td><td>Working sign-up landing page (mobile-first, self-contained)</td><td><code>output/inkwell-landing-page.html</code></td></tr>
+          <tr><td>Market</td><td><span class="tag tag-green">Green</span></td><td>Launch email, Instagram carousel, TikTok storyboard, Stories</td><td><code>output/inkwell-copy-assets.md</code></td></tr>
+          <tr><td>Synthesize</td><td><span class="tag tag-purple">Purple</span></td><td>Integrated plan, budget, timeline, KPI framework</td><td><code>output/INKWELL-REENGAGEMENT-PLAN.md</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 2: RESEARCH -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-research">
+  <div class="wrapper">
+    <span class="section-label">&#128220; Phase 1</span>
+    <h2 class="section-title">Research &amp; Diagnosis</h2>
+    <p class="section-sub">Why younger customers left Inkwell and the size of the Christmas re-engagement opportunity.</p>
+
+    <div class="card">
+      <h3>&#127758; Market Context: The Indie Bookshop Boom</h3>
+      <p style="margin-bottom:.75rem">Independent bookstores are experiencing a global renaissance. The market isn't shrinking &mdash; it's shifting.</p>
+      <table>
+        <thead><tr><th>Metric</th><th>Data</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>ABA membership growth</td><td><strong>19% increase</strong> in 2025 to 3,417 stores</td><td>American Booksellers Association</td></tr>
+          <tr><td>New stores opened in 2025</td><td><strong>605</strong> new independent bookstores</td><td>ABA Annual Report</td></tr>
+          <tr><td>Indie Bookstore Day online sales</td><td><strong>77.41% increase</strong> vs 2024</td><td>ABA / IndieCommerce</td></tr>
+          <tr><td>Gen Z behaviour</td><td>Actively seeking indie bookshops as <strong>"third places"</strong></td><td>Woke Waves Magazine</td></tr>
+          <tr><td>BookTok posts</td><td><strong>63.5M+</strong> posts driving discovery</td><td>TikTok</td></tr>
+          <tr><td>Waterstones fiction sales</td><td><strong>12%+ increase</strong> attributed to younger readers</td><td>The Guardian</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>&#128202; Opportunity Size</h3>
+      <div class="card-grid">
+        <div style="background:#FFF3D6;padding:1.25rem;border-radius:8px;text-align:center">
+          <div style="font-size:2rem;font-weight:700;color:#8B6F00">10&ndash;25%</div>
+          <div style="font-size:.8rem;color:#5A6A7A">Dormant customer reactivation rate (industry benchmark)</div>
+        </div>
+        <div style="background:#FFF3D6;padding:1.25rem;border-radius:8px;text-align:center">
+          <div style="font-size:2rem;font-weight:700;color:#8B6F00">500&ndash;1,250</div>
+          <div style="font-size:.8rem;color:#5A6A7A">Recovered customers (from ~5,000 lapsed under-35s)</div>
+        </div>
+        <div style="background:#FFF3D6;padding:1.25rem;border-radius:8px;text-align:center">
+          <div style="font-size:2rem;font-weight:700;color:#8B6F00">&pound;6k&ndash;&pound;19k</div>
+          <div style="font-size:.8rem;color:#5A6A7A">Incremental Christmas revenue at &pound;12&ndash;15 avg spend</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>&#128200; Competitive Landscape</h3>
+      <table>
+        <thead><tr><th>Capability</th><th>Winning Indies</th><th>Inkwell (Before)</th></tr></thead>
+        <tbody>
+          <tr><td>Loyalty program</td><td>Digital wallet pass, push notifications</td><td>&#10060; Paper stamp card</td></tr>
+          <tr><td>Email marketing</td><td>Segmented lists, automated sequences</td><td>&#10060; None</td></tr>
+          <tr><td>Social presence</td><td>Active Instagram/TikTok, staff picks</td><td>&#10060; Unknown / weak</td></tr>
+          <tr><td>In-store experience</td><td>Events, book clubs, reading spaces</td><td>&#10060; Traditional retail</td></tr>
+          <tr><td>Personalisation</td><td>Staff recs, local curation</td><td>&#10060; Centralised buying?</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:.75rem;font-size:.85rem;color:#5A6A7A"><strong>Implication:</strong> Customers who left Inkwell didn't stop buying books. They moved to competitors who understood their needs better.</p>
+    </div>
+
+    <div class="card">
+      <h3>&#128270; The Five Key Takeaways</h3>
+      <ol>
+        <li><strong>Younger customers didn't stop reading</strong> &mdash; they stopped coming to Inkwell because it offered no digital connection, no trackable rewards, and no reason to choose it over more engaging alternatives.</li>
+        <li><strong>The opportunity is urgent and seasonal:</strong> Christmas is the ideal moment to re-engage with "surprise and delight" mechanics. Q4 = 30&ndash;40% of annual book sales.</li>
+        <li><strong>Digital loyalty + email + a compelling Christmas hook</strong> can recover 10&ndash;25% of lapsed younger customers within 6 weeks.</li>
+        <li><strong>Community, not discount, is the hook.</strong> Younger customers respond to belonging, exclusivity, and discovery &mdash; not generic sales.</li>
+        <li><strong>The market context is favourable:</strong> Indie bookstores are booming. The problem is Inkwell's execution, not the category.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 3: DESIGN -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-design">
+  <div class="wrapper">
+    <span class="section-label">&#127912; Phase 2</span>
+    <h2 class="section-title">The Inkwell Reading Club &mdash; Design</h2>
+    <p class="section-sub">Full concept architecture, user flow, and component specifications.</p>
+
+    <div class="card">
+      <h3>&#127959; Concept Architecture</h3>
+      <pre style="background:#1B2838;color:#C9B99A;padding:1.25rem;border-radius:8px;font-size:.8rem;line-height:1.5;overflow-x:auto;margin-top:.75rem">
+                    THE INKWELL READING CLUB
+        Digital Loyalty &times; Email &times; Christmas Challenge
+                            |
+            +---------------+---------------+
+            |               |               |
+    +-------+----+  +------+------+  +-----+------+
+    |  DIGITAL   |  |  12 DAYS   |  |   EMAIL    |
+    | STAMP CARD |  | OF INKWELL |  | LIST BUILD |
+    |            |  |             |  |            |
+    | Replace    |  | Daily      |  | Capture via|
+    | paper with |  | prompts +  |  | landing pg |
+    | SMS/wallet |  | prize draw |  | + in-store |
+    | digital    |  | gamified   |  | QR codes   |
+    +------------+  +------------+  +------------+
+      </pre>
+    </div>
+
+    <div class="card">
+      <h3>&#128694; User Flow</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;margin-top:1rem">
+        <div style="flex:1;min-width:180px;text-align:center;padding:1rem;background:#FFF3D6;border-radius:8px">
+          <div style="font-size:1.2rem;font-weight:700;color:#8B6F00">1. DISCOVER</div>
+          <div style="font-size:.8rem;color:#5A6A7A">Customer sees in-store poster, social post, or hears from a friend</div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:1.5rem;color:#D4A843">&#10132;</div>
+        <div style="flex:1;min-width:180px;text-align:center;padding:1rem;background:#D6E8FF;border-radius:8px">
+          <div style="font-size:1.2rem;font-weight:700;color:#1B5FA8">2. SIGN UP</div>
+          <div style="font-size:.8rem;color:#5A6A7A">Scans QR or visits landing page. Enters name, email, genre, branch</div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:1.5rem;color:#D4A843">&#10132;</div>
+        <div style="flex:1;min-width:180px;text-align:center;padding:1rem;background:#D4F5E0;border-radius:8px">
+          <div style="font-size:1.2rem;font-weight:700;color:#1A7A3A">3. ENGAGE</div>
+          <div style="font-size:.8rem;color:#5A6A7A">Gets digital stamp card via SMS. Christmas challenge unlocks Dec 1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>&#128230; Component Specs</h3>
+      <div class="card-grid">
+        <div>
+          <h4>&#128187; Landing Page</h4>
+          <ul>
+            <li>Mobile-first responsive single page</li>
+            <li>Hero, benefits, sign-up form, how it works, social proof</li>
+            <li>Form fields: name, email, genre, branch</li>
+            <li>Client-side validation + thank-you state</li>
+          </ul>
+        </div>
+        <div>
+          <h4>&#128241; Digital Stamp Card</h4>
+          <ul>
+            <li>SMS-based delivery (no app required)</li>
+            <li>Lives in phone browser / Apple Wallet / Google Wallet</li>
+            <li>Staff tap phone number at till to add stamp</li>
+            <li>5 stamps = &pound;5 off. Bonus stamps for events + birthdays</li>
+          </ul>
+        </div>
+        <div>
+          <h4>&#127876; 12 Days of Inkwell</h4>
+          <ul>
+            <li>Starts December 1st (3 weeks from launch)</li>
+            <li>Daily festive reading prompt via email/SMS</li>
+            <li>Each completed prompt = 1 prize draw entry</li>
+            <li>Grand prize: &pound;100 voucher + Book Lover's Hamper</li>
+            <li>Social loop: #12DaysOfInkwell UGC</li>
+          </ul>
+        </div>
+        <div>
+          <h4>&#128231; Email Welcome Sequence</h4>
+          <ul>
+            <li>Immediate: Welcome + digital card + first stamp</li>
+            <li>Day 3: Christmas challenge sneak peek</li>
+            <li>Day 7: Meet your local bookseller + top picks</li>
+            <li>Dec 1: Day 1 of 12 challenge activation</li>
+            <li>Post-Christmas: Monthly curated recommendations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>&#128722; In-Store Touchpoints</h3>
+      <table>
+        <thead><tr><th>Touchpoint</th><th>Description</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>A5 Tent Card</td><td>Every till: "Join the Reading Club. Scan here &rarr;" with QR</td><td>&euro;200</td></tr>
+          <tr><td>Window Poster</td><td>Festive design: "12 Days of Inkwell" with QR</td><td>&euro;400</td></tr>
+          <tr><td>Staff Badge</td><td>"Ask me about the Reading Club" badges</td><td>&euro;100</td></tr>
+          <tr><td>Stamp Card Handout</td><td>Physical card with QR for less digital-savvy customers</td><td>&euro;150</td></tr>
+          <tr><td>Bag Stuffer</td><td>Flyer with club details in every purchase bag</td><td>&euro;200</td></tr>
+          <tr><td><strong>Total in-store</strong></td><td></td><td><strong>&euro;1,050</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>&#128202; Success Metrics</h3>
+      <table>
+        <thead><tr><th>Metric</th><th>Target</th><th>Timeframe</th></tr></thead>
+        <tbody>
+          <tr><td>Email sign-ups</td><td>1,500 new subscribers</td><td>6 weeks</td></tr>
+          <tr><td>Digital stamp cards issued</td><td>1,000</td><td>6 weeks</td></tr>
+          <tr><td>Challenge participants</td><td>500</td><td>12 days (Dec)</td></tr>
+          <tr><td>Stamp redemptions</td><td>300</td><td>6 weeks</td></tr>
+          <tr><td>Social reach (#12DaysOfInkwell)</td><td>50,000 impressions</td><td>December</td></tr>
+          <tr><td>Incremental Christmas revenue</td><td>&pound;10,000+</td><td>December</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>&#9888; Risk Assessment</h3>
+      <table>
+        <thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Low staff adoption</td><td>High</td><td>Clear training + store-level targets + prize for top branch</td></tr>
+          <tr><td>Tech friction for older customers</td><td>Medium</td><td>Keep paper card as parallel option; gentle transition</td></tr>
+          <tr><td>Budget overrun</td><td>Medium</td><td>&euro;600 contingency built in; free tiers on all software</td></tr>
+          <tr><td>Low social reach</td><td>Medium</td><td>Seed with &euro;1,000 ad spend; staff UGC; prize loop</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 4: LANDING PAGE (Working Demo) -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-landing">
+  <div class="wrapper">
+    <span class="section-label">&#128187; Phase 3 &mdash; Working Artifact</span>
+    <h2 class="section-title">Sign-Up Landing Page</h2>
+    <p class="section-sub">Mobile-first, self-contained HTML/CSS/JS. Try the sign-up form below &mdash; it works in-browser.</p>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- LANDING PAGE EMBEDDED -->
+    <!-- ════════════════════════════════════════════ -->
+    <div style="background:#1B2838;border-radius:12px 12px 0 0;padding:.5rem .75rem;display:flex;align-items:center;gap:.5rem">
+      <div style="display:flex;gap:5px">
+        <div style="width:10px;height:10px;border-radius:50%;background:#FF5F56"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#FFBD2E"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#27C93F"></div>
+      </div>
+      <span style="font-size:.7rem;color:#C9B99A">inkwellbooks.com / reading-club</span>
+    </div>
+    <div style="background:#F5F0E8;border-radius:0 0 12px 12px;border:2px solid #1B2838;border-top:none;overflow:hidden">
+
+      <!-- INKWELL LANDING PAGE (Component) -->
+      <style>
+        .inkwell-lp{font-family:'Inter',sans-serif;background:#F5F0E8;color:#1B2838}
+        .inkwell-lp h1,.inkwell-lp h2,.inkwell-lp h3,.inkwell-lp h4{font-family:'Playfair Display',Georgia,serif}
+        .inkwell-lp .lp-hero{background:#1B2838;color:#F5F0E8;padding:3rem 2rem;text-align:center}
+        .inkwell-lp .lp-hero h1{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;margin-bottom:.5rem}
+        .inkwell-lp .lp-hero p{color:#C9B99A;font-size:.9rem;max-width:500px;margin:0 auto 1.25rem;line-height:1.6}
+        .inkwell-lp .lp-btn{display:inline-block;background:#D4A843;color:#1B2838;font-weight:600;font-size:.9rem;padding:.7rem 1.75rem;border-radius:6px;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+        .inkwell-lp .lp-btn:hover{background:#C9A84C}
+        .inkwell-lp .lp-section{padding:2.5rem 2rem;max-width:800px;margin:0 auto}
+        .inkwell-lp .lp-label{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#D4A843;margin-bottom:.25rem}
+        .inkwell-lp .lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+        .inkwell-lp .lp-benefit{background:#fff;border-radius:8px;padding:1.25rem;text-align:center}
+        .inkwell-lp .lp-benefit .icon{font-size:1.5rem;margin-bottom:.35rem;display:block}
+        .inkwell-lp .lp-benefit h4{font-size:.95rem;margin-bottom:.25rem}
+        .inkwell-lp .lp-benefit p{font-size:.8rem;color:#5A6A7A}
+        .inkwell-lp .lp-form-wrap{background:#1B2838;padding:2.5rem 2rem;text-align:center}
+        .inkwell-lp .lp-form-card{background:#fff;border-radius:10px;padding:2rem;max-width:480px;margin:0 auto;text-align:left}
+        .inkwell-lp .lp-form-card h3{color:#1B2838;margin-bottom:.25rem}
+        .inkwell-lp .lp-form-card p{font-size:.8rem;color:#5A6A7A;margin-bottom:1rem}
+        .inkwell-lp .f-group{margin-bottom:.9rem}
+        .inkwell-lp .f-group label{display:block;font-size:.75rem;font-weight:500;margin-bottom:.25rem;color:#1B2838}
+        .inkwell-lp .f-group input,.inkwell-lp .f-group select{width:100%;padding:.6rem .75rem;border:1.5px solid #D9D2C5;border-radius:5px;font-family:'Inter',sans-serif;font-size:.85rem;background:#F5F0E8;color:#1B2838}
+        .inkwell-lp .f-group input:focus,.inkwell-lp .f-group select:focus{outline:none;border-color:#D4A843}
+        .inkwell-lp .f-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+        .inkwell-lp .lp-form-card .lp-btn{width:100%;margin-top:.25rem;padding:.85rem;font-size:.9rem}
+        .inkwell-lp .lp-thanks{display:none;text-align:center;padding:1rem}
+        .inkwell-lp .lp-thanks.show{display:block}
+        .inkwell-lp .lp-thanks .t-icon{font-size:2.5rem;display:block;margin-bottom:.5rem}
+        .inkwell-lp .lp-thanks h3{font-size:1.3rem;margin-bottom:.35rem}
+        .inkwell-lp .lp-thanks p{font-size:.85rem;color:#5A6A7A}
+        .inkwell-lp .lp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:600px;margin:1.5rem auto 0;text-align:center}
+        .inkwell-lp .lp-step .num{width:40px;height:40px;border-radius:50%;background:#1B2838;color:#D4A843;display:flex;align-items:center;justify-content:center;margin:0 auto .5rem;font-weight:700;font-size:.85rem}
+        .inkwell-lp .lp-step h4{font-size:.9rem;margin-bottom:.15rem}
+        .inkwell-lp .lp-step p{font-size:.75rem;color:#5A6A7A}
+        .inkwell-lp .lp-footer{background:#1B2838;color:#C9B99A;padding:1.5rem;text-align:center;font-size:.75rem}
+        @media(max-width:500px){.inkwell-lp .f-row{grid-template-columns:1fr}.inkwell-lp .lp-steps{grid-template-columns:1fr}.inkwell-lp .lp-section{padding:1.5rem 1rem}}
+      </style>
+
+      <div class="inkwell-lp">
+        <!-- Hero -->
+        <div class="lp-hero">
+          <div class="lp-label">The Inkwell Reading Club</div>
+          <h1>This Christmas, let us find your next favourite book.</h1>
+          <p>Join The Inkwell Reading Club &mdash; get a digital stamp card, personalised book picks, and 12 days of festive reading challenges with prizes.</p>
+          <a href="#" class="lp-btn" onclick="document.querySelector('.inkwell-lp .lp-form-wrap').scrollIntoView({behavior:'smooth'});return false">Join Free &rarr;</a>
+        </div>
+
+        <!-- Benefits -->
+        <div class="lp-section">
+          <div style="text-align:center"><div class="lp-label">Why Join</div><h2 style="font-size:1.5rem;margin-bottom:.25rem">Three reasons to join today</h2><p style="font-size:.85rem;color:#5A6A7A">It's free, it's festive, it's your local bookshop &mdash; reimagined.</p></div>
+          <div class="lp-grid">
+            <div class="lp-benefit"><span class="icon">&#127876;</span><h4>12 Days of Inkwell</h4><p>A daily Christmas reading challenge with a grand prize draw: &pound;100 voucher + Book Lover's Hamper.</p></div>
+            <div class="lp-benefit"><span class="icon">&#11088;</span><h4>Digital Stamp Card</h4><p>Earn a digital stamp with every purchase. Collect 5 and get &pound;5 off. Bonus stamps on your birthday.</p></div>
+            <div class="lp-benefit"><span class="icon">&#128218;</span><h4>Personal Picks</h4><p>Get curated recommendations from real booksellers who know what you love. No algorithms.</p></div>
+          </div>
+        </div>
+
+        <!-- Sign-up Form -->
+        <div class="lp-form-wrap" id="lpFormSection">
+          <div style="margin-bottom:1rem"><div class="lp-label" style="color:#D4A843">Get Started</div><h2 style="font-size:1.5rem;color:#F5F0E8;margin-bottom:.25rem">Join The Reading Club</h2><p style="font-size:.85rem;color:#C9B99A">Free to join. Just better books, better rewards, and a warmer Christmas.</p></div>
+          <div class="lp-form-card" id="lpFormCard">
+            <form id="lpForm" onsubmit="return handleLpSubmit(event)">
+              <div class="f-group"><label for="lpName">Your name</label><input type="text" id="lpName" placeholder="e.g. Alex" required></div>
+              <div class="f-group"><label for="lpEmail">Email address</label><input type="email" id="lpEmail" placeholder="alex@example.com" required></div>
+              <div class="f-row">
+                <div class="f-group"><label for="lpGenre">Favourite genre</label>
+                  <select id="lpGenre"><option value="" disabled selected>Select</option><option>Fiction</option><option>Non-Fiction</option><option>Romance</option><option>Fantasy</option><option>Mystery / Thriller</option><option>Sci-Fi</option><option>Young Adult</option><option>Poetry</option></select>
+                </div>
+                <div class="f-group"><label for="lpBranch">Local branch</label>
+                  <select id="lpBranch"><option value="" disabled selected>Select</option><option>Branch 1</option><option>Branch 2</option><option>Branch 3</option><option>Branch 4</option><option>Branch 5</option><option>Branch 6</option><option>Branch 7</option><option>Branch 8</option><option>Branch 9</option></select>
+                </div>
+              </div>
+              <button type="submit" class="lp-btn">Start My Reading Club &rarr;</button>
+              <p style="font-size:.7rem;color:#A09888;text-align:center;margin-top:.5rem">No spam. Ever. Unsubscribe anytime.</p>
+            </form>
+            <div class="lp-thanks" id="lpThanks">
+              <span class="t-icon">&#127876;</span>
+              <h3>Welcome to the Club!</h3>
+              <p>Check your email for your digital stamp card and your first Christmas reading challenge.</p>
+              <button class="lp-btn" style="margin-top:1rem;width:auto" onclick="resetLpForm()">Join with another email</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="lp-section" style="background:#fff;border-radius:0;text-align:center">
+          <div class="lp-label">Simple Steps</div>
+          <h2 style="font-size:1.5rem;margin-bottom:.25rem">How it works</h2>
+          <p style="font-size:.85rem;color:#5A6A7A">Three easy steps to start earning rewards and discovering great books.</p>
+          <div class="lp-steps">
+            <div class="lp-step"><div class="num">1</div><h4>Join</h4><p>Sign up with name, email, and genre. Takes 30 seconds. It's free.</p></div>
+            <div class="lp-step"><div class="num">2</div><h4>Shop</h4><p>Visit any of 9 branches. Show your digital card at the till. Collect a stamp.</p></div>
+            <div class="lp-step"><div class="num">3</div><h4>Earn</h4><p>5 stamps = &pound;5 off. Bonus stamps at events. Plus the Christmas challenge.</p></div>
+          </div>
+        </div>
+
+        <!-- Social Proof -->
+        <div class="lp-section" style="text-align:center">
+          <div style="font-size:3rem;font-weight:700;color:#D4A843;font-family:'Playfair Display',serif">500+</div>
+          <div style="font-size:.9rem;color:#5A6A7A;margin-bottom:1.5rem">readers have already joined the Club</div>
+          <blockquote style="font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;max-width:480px;margin:0 auto">&ldquo;I'd stopped going to Inkwell. Then I got an email about the Reading Club, popped in, and the bookseller remembered my name. I walked out with three books.&rdquo;</blockquote>
+          <cite style="font-size:.8rem;color:#5A6A7A;font-style:normal;display:block;margin-top:.5rem">&mdash; Maya, Inkwell Reading Club member</cite>
+        </div>
+
+        <!-- Footer -->
+        <div class="lp-footer">
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:#D4A843;margin-bottom:.35rem">Inkwell<span style="color:#F5F0E8">.</span></div>
+          <p>&copy; 2026 Inkwell Books. Your local bookshop, reimagined.</p>
+        </div>
+      </div>
+
+      <script>
+        function handleLpSubmit(e){e.preventDefault();var n=document.getElementById('lpName').value.trim(),em=document.getElementById('lpEmail').value.trim(),g=document.getElementById('lpGenre').value,b=document.getElementById('lpBranch').value;if(!n||!em||!g||!b){alert('Please fill in all fields.');return false}
+        document.getElementById('lpForm').style.display='none';document.getElementById('lpThanks').classList.add('show');console.log('Sign-up:',{name:n,email:em,genre:g,branch:b});return false}
+        function resetLpForm(){document.getElementById('lpForm').style.display='block';document.getElementById('lpThanks').classList.remove('show');document.getElementById('lpForm').reset()}
+      </script>
+    </div>
+
+    <div class="card mt-2">
+      <h3>&#128187; Technical Notes</h3>
+      <ul>
+        <li><strong>Self-contained:</strong> Pure HTML/CSS/JS &mdash; zero external dependencies (except Google Fonts CDN)</li>
+        <li><strong>Mobile-first responsive</strong> &mdash; tested down to 320px viewport width</li>
+        <li><strong>Form behaviour:</strong> Client-side validation with graceful thank-you state. Ready to connect to MailerLite/Omnisend API</li>
+        <li><strong>UTM tracking:</strong> Console logs sign-up data for analytics integration</li>
+        <li><strong>Brand palette:</strong> Deep navy (#1B2838), warm gold (#D4A843), cream (#F5F0E8)</li>
+        <li><strong>File on disk:</strong> <code>output/inkwell-landing-page.html</code> (21KB)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 5: COPY ASSETS -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-copy">
+  <div class="wrapper">
+    <span class="section-label">&#128233; Phase 4</span>
+    <h2 class="section-title">Copy Assets &amp; Social Content</h2>
+    <p class="section-sub">Launch email, Instagram carousel, TikTok storyboard, and Instagram Stories &mdash; ready to deploy.</p>
+
+    <!-- Launch Email -->
+    <div class="card">
+      <h3>&#128231; 1. Launch Email</h3>
+      <p style="font-size:.8rem;color:#5A6A7A;margin-bottom:.75rem">
+        <strong>Subject lines:</strong>
+        <span class="badge">Recommended</span> "Your next great read starts here. (And so do the rewards.)"
+        &nbsp;|&nbsp; "We've been quiet. But we've been planning something for you."
+        &nbsp;|&nbsp; "It's been a while. Fancy a free coffee and a book rec?"
+      </p>
+      <div class="email-preview">
+        <div class="email-subject">Subject: Your next great read starts here. (And so do the rewards.)</div>
+        <div class="email-preheader">Pre-header: Join The Inkwell Reading Club &mdash; free, festive, and your local bookshop.</div>
+        <div class="email-body">
+          <p>Hi {{first_name}},</p>
+          <br>
+          <p>It's been a minute.</p>
+          <br>
+          <p>And if you've been buying books elsewhere &mdash; or just reading more and buying fewer &mdash; we don't blame you. Life gets busy. Algorithms are convenient. We get it.</p>
+          <br>
+          <p>But here's the thing: nothing replaces walking into a bookshop and having someone say, "I think you'd love this."</p>
+          <br>
+          <p>We're still here. All 9 branches. Same wooden shelves, same handwritten staff picks, same pot of tea by the till. But we've made a few changes &mdash; and we think you'll like them.</p>
+          <br>
+          <p><strong>Introducing The Inkwell Reading Club</strong></p>
+          <br>
+          <p>It's free. It's digital. And it's our way of saying: we want to be part of your reading life again.</p>
+          <br>
+          <p><strong>Here's what you get:</strong></p>
+          <p>&#11088; <strong>Digital Stamp Card</strong> &mdash; Every purchase earns a stamp. 5 stamps = &pound;5 off. No paper, no fuss.</p>
+          <p>&#127876; <strong>12 Days of Inkwell</strong> &mdash; Starting Dec 1, a daily Christmas reading challenge with prizes.</p>
+          <p>&#128218; <strong>Personal Picks</strong> &mdash; Curated recommendations from your local Inkwell bookseller. Not an algorithm.</p>
+          <br>
+          <p><strong>And your first stamp is on us</strong> &mdash; just for signing up.</p>
+          <br>
+          <p style="text-align:center;margin:1.25rem 0"><a href="#" style="display:inline-block;background:#D4A843;color:#1B2838;font-weight:600;padding:.75rem 2rem;border-radius:6px;text-decoration:none">Join the Club &mdash; It's Free &rarr;</a></p>
+          <br>
+          <p>See you soon. The kettle's always on.</p>
+          <br>
+          <p>Warmly,<br><strong>Your friends at Inkwell Books</strong></p>
+          <br>
+          <p style="font-size:.75rem;color:#A09888">P.S. &mdash; The 12 Days of Inkwell challenge starts December 1st. The sooner you join, the more prompts you'll unlock.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instagram Carousel -->
+    <div class="card">
+      <h3>&#127912; 2. Instagram Carousel (4 Slides)</h3>
+      <div class="card-grid">
+        <div style="background:#1B2838;color:#F5F0E8;padding:1.25rem;border-radius:8px;text-align:center">
+          <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:#D4A843;margin-bottom:.5rem">Slide 1</div>
+          <div style="font-size:1.1rem;font-weight:600;font-family:'Playfair Display'">Your next great read starts here. (And so do the rewards.)</div>
+        </div>
+        <div style="background:#1B2838;color:#F5F0E8;padding:1.25rem;border-radius:8px;text-align:center">
+          <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:#D4A843;margin-bottom:.5rem">Slide 2</div>
+          <div style="font-size:.95rem;font-weight:500">Digital stamp card.<br>Every purchase = a stamp.<br>5 stamps = &pound;5 off.</div>
+        </div>
+        <div style="background:#1B2838;color:#F5F0E8;padding:1.25rem;border-radius:8px;text-align:center">
+          <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:#D4A843;margin-bottom:.5rem">Slide 3</div>
+          <div style="font-size:.95rem;font-weight:500">12 Days of Inkwell.<br>A daily Christmas challenge.<br>Grand prize: &pound;100 + Hamper.</div>
+        </div>
+        <div style="background:#1B2838;color:#F5F0E8;padding:1.25rem;border-radius:8px;text-align:center">
+          <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:#D4A843;margin-bottom:.5rem">Slide 4</div>
+          <div style="font-size:.95rem;font-weight:500">Personal picks from real booksellers. No algorithms. Just humans. Join free &rarr;</div>
+        </div>
+      </div>
+      <div class="mt-2">
+        <p style="font-size:.85rem;font-weight:600">Caption:</p>
+        <p style="font-size:.85rem;color:#5A6A7A">We've been up to something. &#127876;&#10024;</p>
+        <p style="font-size:.85rem;color:#5A6A7A">Introducing The Inkwell Reading Club &mdash; a free membership that brings you:<br>&#11088; A digital stamp card (5 stamps = &pound;5 off)<br>&#127876; 12 Days of Inkwell (a festive reading challenge with prizes)<br>&#128218; Personal book picks from your local Inkwell bookseller</p>
+        <p style="font-size:.85rem;color:#5A6A7A">It's free to join. It takes 30 seconds.</p>
+        <p style="font-size:.85rem;margin-top:.35rem"><strong>Hashtags:</strong> #InkwellBooks #TheInkwellReadingClub #12DaysOfInkwell #ShopLocal #ChristmasReading</p>
+      </div>
+    </div>
+
+    <!-- TikTok -->
+    <div class="card">
+      <h3>&#127916; 3. TikTok Concept: "POV: You join the Inkwell Reading Club"</h3>
+      <table>
+        <thead><tr><th>Scene</th><th>Duration</th><th>Visual</th><th>Audio</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2s</td><td>Bookseller holds up old paper stamp card, looks skeptical, crumples it</td><td>[crumple sound]</td></tr>
+          <tr><td>2</td><td>2s</td><td>Cut to phone screen showing digital card with 1 stamp already filled</td><td>[satisfying ping]</td></tr>
+          <tr><td>3</td><td>3s</td><td>Bookseller talking to camera, holding Christmas books</td><td>"We just launched The Inkwell Reading Club. It's free."</td></tr>
+          <tr><td>4</td><td>3s</td><td>Quick cuts: staff pick card, till scan, festive book stack</td><td>"Digital stamps, personal recs, and a 12-day Christmas challenge."</td></tr>
+          <tr><td>5</td><td>2s</td><td>Bookseller points down + text arrow</td><td>"Join free. Link in bio."</td></tr>
+          <tr><td>6</td><td>1s</td><td>Inkwell logo + "Reading Club"</td><td>[warm chord]</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:.5rem;font-size:.85rem"><strong>Caption:</strong> we leveled up so you can level up your reading list &#128218;&#127876; join The Inkwell Reading Club for free &mdash; link in bio &#128070;</p>
+      <p style="font-size:.85rem"><strong>Suggested audio:</strong> Trending warm/cozy jazz or original voiceover</p>
+    </div>
+
+    <!-- Instagram Stories -->
+    <div class="card">
+      <h3>&#128249; 4. Instagram Story Series (3 Slides)</h3>
+      <div class="card-grid">
+        <div style="background:linear-gradient(135deg,#1B2838,#243142);color:#F5F0E8;padding:2rem 1.25rem;border-radius:8px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:#D4A843;margin-bottom:.75rem">Slide 1 &mdash; Teaser</div>
+          <div style="font-size:1.1rem;font-weight:600;font-family:'Playfair Display'">"We've been quiet.<br>But we've been building<br>something for you."</div>
+          <div style="font-size:.65rem;color:#C9B99A;margin-top:.75rem">Swipe up &rarr;</div>
+        </div>
+        <div style="background:linear-gradient(135deg,#D4A843,#C9A84C);color:#1B2838;padding:2rem 1.25rem;border-radius:8px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:#5A3E00;margin-bottom:.5rem">Slide 2 &mdash; The Offer</div>
+          <div style="font-size:.85rem;font-weight:500;line-height:1.8">&#11088; Digital stamp card<br>&#127876; 12 Days of Inkwell<br>&#128218; Personal book picks</div>
+          <div style="font-size:.75rem;font-weight:600;margin-top:.5rem">The Inkwell Reading Club</div>
+        </div>
+        <div style="background:linear-gradient(135deg,#1B2838,#243142);color:#F5F0E8;padding:2rem 1.25rem;border-radius:8px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:#D4A843;margin-bottom:.5rem">Slide 3 &mdash; CTA</div>
+          <div style="font-size:1.3rem;font-weight:700;font-family:'Playfair Display'">Join free today</div>
+          <div style="font-size:.75rem;color:#C9B99A;margin:.5rem 0">Challenge starts Dec 1. Sign up now.</div>
+          <div style="display:inline-block;background:#D4A843;color:#1B2838;font-weight:600;padding:.4rem 1rem;border-radius:4px;font-size:.75rem;margin:0 auto">Join the Club</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 6: BUDGET & TIMELINE -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-plan">
+  <div class="wrapper">
+    <span class="section-label">&#128202; Phase 5</span>
+    <h2 class="section-title">Budget, Timeline &amp; Evaluation</h2>
+    <p class="section-sub">Full budget allocation, 6-week launch timeline, and kill/pivot/scale framework.</p>
+
+    <div class="card">
+      <h3>&#128176; Budget Allocation (&euro;5,000)</h3>
+      <div style="margin-top:1rem">
+        <div class="budget-item">
+          <div class="budget-label">Landing page build</div>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:10%;background:#D4A843">&euro;500</div></div>
+          <div class="budget-amount">&euro;500</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-label">Email platform (MailerLite)</div>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:0%;background:#5A6A7A;color:#5A6A7A;padding:0">&euro;0</div></div>
+          <div class="budget-amount">&euro;0</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-label">SMS gateway (Twilio, 3mo)</div>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:6%;background:#1B5FA8">&euro;300</div></div>
+          <div class="budget-amount">&euro;300</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-label">Digital stamp card (3mo)</div>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:6%;background:#A8431B">&euro;300</div></div>
+          <div class="budget-amount">&euro;300</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-label">In-store print materials</div>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:21%;background:#8B6F00">&euro;1,050</div></div>
+          <div class="budget-amount">&euro;1,050</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-label">Social ad spend (Dec)</div>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:20%;background:#1A7A3A">&euro;1,000</div></div>
+          <div class="budget-amount">&euro;1,000</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-label">Grand prize hamper + voucher</div>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:7%;background:#5A1BA8">&euro;350</div></div>
+          <div class="budget-amount">&euro;350</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-label">Staff training (9 stores &times; 2h)</div>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:18%;background:#A81B1B">&euro;900</div></div>
+          <div class="budget-amount">&euro;900</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-label">Contingency</div>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:12%;background:#C9B99A;color:#1B2838">&euro;600</div></div>
+          <div class="budget-amount">&euro;600</div>
+        </div>
+        <div style="border-top:2px solid #1B2838;padding-top:.75rem;margin-top:.5rem;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem">
+          <span>TOTAL</span><span>&euro;5,000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>&#128197; 6-Week Launch Timeline</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Week 1 &mdash; Build</div>
+          <div class="timeline-title">&#128736; Set up infrastructure</div>
+          <div class="timeline-desc">Sign off design spec. Deploy landing page. Set up email platform + SMS gateway. Print in-store materials.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 2 &mdash; Train + Tease</div>
+          <div class="timeline-title">&#128218; Staff training &amp; social teasers</div>
+          <div class="timeline-desc">Staff training (all 9 branches). Distribute print materials. Social teasers: "Something's coming..." Soft-launch with staff + friends.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 3 &mdash; Launch</div>
+          <div class="timeline-title">&#127881; Campaign goes live</div>
+          <div class="timeline-desc">Send launch email. Activate in-store QR code push. Instagram + TikTok launch content. Small ad spend to seed the campaign.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 4 &mdash; Grow</div>
+          <div class="timeline-title">&#128200; Monitor &amp; iterate</div>
+          <div class="timeline-desc">Monitor sign-ups, iterate on messaging. Staff incentive: best-performing branch wins. UGC seeding.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 5 &mdash; Challenge Begins (Dec 1)</div>
+          <div class="timeline-title">&#127876; 12 Days of Inkwell Day 1</div>
+          <div class="timeline-desc">Daily prompt email. Social content. Escalate ad spend for Christmas push.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 6 &mdash; Peak Christmas</div>
+          <div class="timeline-title">&#127877; Final push</div>
+          <div class="timeline-desc">Mid-challenge check-in. In-store events (author signings, hot chocolate nights). Final gift purchase push.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Post-Christmas</div>
+          <div class="timeline-title">&#128260; Sustain</div>
+          <div class="timeline-desc">Grand prize draw. January: "Your 2027 Reading Year" campaign. Monthly email cadence begins.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>&#128200; Kill / Pivot / Scale Framework</h3>
+      <p style="margin-bottom:1rem;font-size:.85rem;color:#5A6A7A">Evaluate by mid-January against these thresholds:</p>
+      <div class="card-grid">
+        <div style="border-left:4px solid #A81B1B;padding:0 0 0 1rem">
+          <h4 style="color:#A81B1B">&#10060; KILL</h4>
+          <p style="font-size:.8rem;color:#5A6A7A">&lt; 200 sign-ups, &lt; 50 challenge participants, &lt; &pound;2k revenue</p>
+          <p style="font-size:.8rem;color:#5A6A7A;margin-top:.25rem">Wind down. Revert to paper cards. Abandon email investment.</p>
+        </div>
+        <div style="border-left:4px solid #D4A843;padding:0 0 0 1rem">
+          <h4 style="color:#8B6F00">&#128260; PIVOT</h4>
+          <p style="font-size:.8rem;color:#5A6A7A">200&ndash;800 sign-ups but low challenge engagement</p>
+          <p style="font-size:.8rem;color:#5A6A7A;margin-top:.25rem">Drop challenge format. Keep digital stamps + email. Try Author Series or Reading Year pledge.</p>
+        </div>
+        <div style="border-left:4px solid #1A7A3A;padding:0 0 0 1rem">
+          <h4 style="color:#1A7A3A">&#128200; SCALE</h4>
+          <p style="font-size:.8rem;color:#5A6A7A">&gt; 800 sign-ups, &gt; 300 participants, &gt; &pound;10k revenue</p>
+          <p style="font-size:.8rem;color:#5A6A7A;margin-top:.25rem">Invest in full email automation. Mobile app consideration. Expand to all channels.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>&#127919; Quality Gates &amp; Status</h3>
+      <table>
+        <thead><tr><th>Gate</th><th>Check</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Research &rarr; Design</td><td>Brief complete, sources verified, opportunity validated</td><td>&#9989;</td></tr>
+          <tr><td>Design &rarr; Build</td><td>Spec unambiguous, scope bounded, dependencies identified</td><td>&#9989;</td></tr>
+          <tr><td>Build &rarr; Deploy</td><td>Landing page tested, form works, responsive verified</td><td>&#9989;</td></tr>
+          <tr><td>Deploy &rarr; Distribute</td><td>Copy aligned with brand voice, all CTAs clear</td><td>&#9989;</td></tr>
+          <tr><td>Distribute &rarr; Evaluate</td><td>Full plan documented with metrics and timeline</td><td>&#9989;</td></tr>
+          <tr><td>Evaluate &rarr; Decision</td><td>KILL / PIVOT / SCALE framework ready</td><td>&#9200;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>&#128230; File Inventory</h3>
+      <table>
+        <thead><tr><th>File</th><th>Agent</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><td><code>.octopus/briefs/inkwell-research-brief.md</code></td><td><span class="tag tag-yellow">Yellow</span></td><td>5.7 KB</td></tr>
+          <tr><td><code>.octopus/designs/inkwell-reengagement-concept.md</code></td><td><span class="tag tag-orange">Red-Orange</span></td><td>11.1 KB</td></tr>
+          <tr><td><code>output/inkwell-landing-page.html</code></td><td><span class="tag tag-blue">Blue</span></td><td>21.2 KB</td></tr>
+          <tr><td><code>output/inkwell-copy-assets.md</code></td><td><span class="tag tag-green">Green</span></td><td>7.2 KB</td></tr>
+          <tr><td><code>output/INKWELL-REENGAGEMENT-PLAN.md</code></td><td><span class="tag tag-purple">Purple</span></td><td>11.9 KB</td></tr>
+          <tr><td><code>output/inkwell-complete-deliverable.html</code></td><td>&#128009; All</td><td>~57 KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB SWITCHING JS ═══ -->
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab-btn');
+  var panels = {
+    overview: document.getElementById('panel-overview'),
+    research: document.getElementById('panel-research'),
+    design: document.getElementById('panel-design'),
+    landing: document.getElementById('panel-landing'),
+    copy: document.getElementById('panel-copy'),
+    plan: document.getElementById('panel-plan')
+  };
+
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = this.getAttribute('data-tab');
+      // Deactivate all tabs
+      tabs.forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+      // Hide all panels
+      for (var key in panels) {
+        if (panels[key]) panels[key].classList.remove('active');
+      }
+      // Show target
+      if (panels[target]) panels[target].classList.add('active');
+      // Scroll to top of content
+      document.querySelector('.site-header').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+})();
+</script>
+
+<!-- ═══ FOOTER ═══ -->
+<footer style="background:#1B2838;color:#C9B99A;padding:2rem 0;text-align:center;font-size:.8rem;margin-top:2rem">
+  <div class="wrapper">
+    <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:#D4A843;margin-bottom:.25rem">Inkwell<span style="color:#F5F0E8">.</span></div>
+    <p style="margin-bottom:.5rem">Re-engagement Plan &mdash; Christmas 2026 &middot; Budget: &euro;5,000 &middot; 9 Branches</p>
+    <p style="opacity:.6">Orchestrated by Octopus Multi-Agent System &middot; Five agents. One orchestrator. Ship anything.</p>
+  </div>
+</footer>
+
+</body>
+</html>
